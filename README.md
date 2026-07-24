@@ -14,9 +14,7 @@ NEXUS is a desktop AI companion that reads your files, manages your documents, a
 | 📄 **PDF Reader** | Page-wise chunked reading — no data loss on large PDFs |
 | 📊 **PPT / Word Reader** | Open, read, summarize & analyze PPTX and DOCX files |
 | 💡 **AI Ideas & Error Finder** | Get ideas from documents, find logical/language errors |
-| 📧 **Email Suite** | Connect Gmail/Outlook, read summaries, send replies |
-| 🎵 **YouTube Music** | In-app YouTube player — agent plays music on command |
-| 🎧 **Spotify Connect** | Link Spotify account — agent controls playback |
+
 
 ---
 
@@ -111,10 +109,3 @@ npm run dev
 
 ---
 
-## 📜 License
-MIT © 2026 NEXUS CORE Project
-
----
-
-## 📜 License
-MIT © 2026 NEXUS CORE Project
