@@ -18,7 +18,15 @@ NEXUS is a desktop AI companion that reads your files, manages your documents, a
 
 ---
 
-<img width="959" height="472" alt="Screenshot 2026-07-24 192212" src="https://github.com/user-attachments/assets/1ba49879-0356-4d20-8613-72be2e03e193" />
+
+<img width="956" height="480" alt="Screenshot 2026-07-24 190035" src="https://github.com/user-attachments/assets/123a5abe-cf98-4f7b-abd9-eefd34ca1520" />
+<img width="959" height="470" alt="Screenshot 2026-07-24 190116" src="https://github.com/user-attachments/assets/230bdffa-c05f-4682-8d04-d4b92d76fe3e" />
+<img width="959" height="473" alt="Screenshot 2026-07-24 190215" src="https://github.com/user-attachments/assets/5e63b122-368c-463d-8fab-02e55ba8e2bc" />
+<img width="959" height="470" alt="Screenshot 2026-07-24 190323" src="https://github.com/user-attachments/assets/e1feab4b-7b78-494d-9930-a8a9c4168f11" />
+<img width="959" height="469" alt="Screenshot 2026-07-24 191250" src="https://github.com/user-attachments/assets/e7e7ac24-c6f4-41e4-a5cb-56728713beae" />
+<img width="959" height="472" alt="Screenshot 2026-07-24 192102" src="https://github.com/user-attachments/assets/bc1c0410-8c17-4772-9194-109e0e7398bf" />
+<img width="959" height="472" alt="Screenshot 2026-07-24 192212" src="https://github.com/user-attachments/assets/bce2ece4-3941-4dad-b0b5-a40d2ad37168" />
+
 
 
 ## 🏗️ Project Structure
