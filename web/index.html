@@ -1,0 +1,1052 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="NEXUS CORE — Your AI Productivity Companion powered by Gemma4 AI" />
+  <title>NEXUS CORE — AI Companion</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet" />
+
+  <!-- KaTeX LaTeX Math Equation Engine -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js"></script>
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <!-- ═══════════════════════ AURORA BACKGROUND ═══════════════════════ -->
+  <div class="aurora" aria-hidden="true">
+    <span class="aurora-orb aurora-orb--1"></span>
+    <span class="aurora-orb aurora-orb--2"></span>
+    <span class="aurora-orb aurora-orb--3"></span>
+    <span class="aurora-orb aurora-orb--4"></span>
+  </div>
+
+  <!-- Grid scan line overlay -->
+  <div class="scan-overlay" aria-hidden="true"></div>
+
+  <!-- ═══════════════════════ APP SHELL ═══════════════════════════════ -->
+  <div class="app-shell" id="appShell">
+
+    <!-- ─── SIDEBAR ─────────────────────────────────────────────────── -->
+    <aside class="sidebar" id="sidebar" role="navigation" aria-label="Main navigation">
+
+      <!-- Logo + Status -->
+      <div class="sidebar-header">
+        <div class="brand">
+          <div class="brand-icon" id="brandIcon">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+              <circle cx="12" cy="12" r="3" fill="currentColor"/>
+              <line x1="12" y1="5" x2="12" y2="9" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="12" y1="15" x2="12" y2="19" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="5" y1="8.5" x2="8.5" y2="10.5" stroke="currentColor" stroke-width="1.5"/>
+              <line x1="15.5" y1="13.5" x2="19" y2="15.5" stroke="currentColor" stroke-width="1.5"/>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <span class="brand-name" data-text="NEXUS">NEXUS</span>
+            <span class="brand-version">CORE v1.0</span>
+          </div>
+        </div>
+        <div class="system-status" id="systemStatus" title="System Status">
+          <span class="status-dot status-dot--online" id="statusDot"></span>
+          <span class="status-label" id="statusLabel">ONLINE</span>
+        </div>
+      </div>
+
+      <!-- AI Avatar -->
+      <div class="avatar-section">
+        <div class="avatar-wrap" id="avatarWrap" data-state="idle">
+          <div class="avatar-ring avatar-ring--outer"></div>
+          <div class="avatar-ring avatar-ring--inner"></div>
+          <div class="avatar-face" id="avatarFace">
+            <div class="avatar-eyes">
+              <div class="eye" id="eyeLeft">
+                <div class="eye-pupil"></div>
+              </div>
+              <div class="eye" id="eyeRight">
+                <div class="eye-pupil"></div>
+              </div>
+            </div>
+            <div class="avatar-mouth" id="avatarMouth"></div>
+          </div>
+          <div class="avatar-particles" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+        </div>
+        <div class="avatar-caption">
+          <span class="ai-name" id="aiName">NEXUS</span>
+          <span class="ai-state" id="aiState">Ready</span>
+        </div>
+        <canvas class="audio-visualizer-canvas" id="audioVisualizer" width="120" height="20" title="Audio Waveform"></canvas>
+      </div>
+
+
+
+      <!-- Navigation -->
+      <nav class="sidebar-nav" role="menubar">
+        <div class="nav-group">
+          <span class="nav-group-label">CORE</span>
+          <button class="nav-item nav-item--active" id="navChat" role="menuitem" data-panel="chat" title="AI Chat">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Chat</span>
+            <span class="nav-badge" id="chatBadge" hidden></span>
+          </button>
+
+          <!-- Chat History Sub-Section -->
+          <div class="chat-history-container" style="margin: 6px 0 12px; padding: 0 4px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; padding: 4px 8px; margin-bottom: 4px;">
+              <span style="font-family: var(--font-mono); font-size: 9px; color: var(--cyan); letter-spacing: 1.2px; text-transform: uppercase;">💬 RECENT CHATS</span>
+              <button type="button" class="btn-ghost btn-sm" id="btnNewChatSidebar" title="Start New Chat" style="padding: 2px 8px; font-size: 10px; border-color: rgba(0, 243, 255, 0.3); color: var(--cyan);">+ New Chat</button>
+            </div>
+            <div class="chat-history-list" id="chatHistoryList" style="display: flex; flex-direction: column; gap: 3px; max-height: 180px; overflow-y: auto; padding-right: 2px;">
+              <!-- Loaded via JavaScript -->
+            </div>
+          </div>
+
+          <button class="nav-item" id="navDocs" role="menuitem" data-panel="docs" title="Documents">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                <polyline points="14 2 14 8 20 8"/>
+                <line x1="16" y1="13" x2="8" y2="13"/>
+                <line x1="16" y1="17" x2="8" y2="17"/>
+              </svg>
+            </span>
+            <span class="nav-label">Documents</span>
+            <span class="nav-dot" id="docsDot" hidden></span>
+          </button>
+
+
+          <button class="nav-item" id="navFeed" role="menuitem" data-panel="feed" title="Community Feed">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="2" y1="12" x2="22" y2="12"/>
+                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Feed</span>
+          </button>
+
+          <button class="nav-item" id="navTeams" role="menuitem" data-panel="teams" title="Teams Hub">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+                <circle cx="9" cy="7" r="4"/>
+                <path d="M23 21v-2a4 4 0 0 0-3-3.87"/>
+                <path d="M16 3.13a4 4 0 0 1 0 7.75"/>
+              </svg>
+            </span>
+            <span class="nav-label">Teams</span>
+          </button>
+        </div>
+
+        <div class="nav-group">
+          <span class="nav-group-label">SYSTEM</span>
+          <button class="nav-item" id="navSettings" role="menuitem" data-panel="settings" title="Settings">
+            <span class="nav-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="3"/>
+                <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+              </svg>
+            </span>
+            <span class="nav-label">Settings</span>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Sidebar Footer -->
+      <div class="sidebar-footer">
+        <div class="api-status glass-nano">
+          <span class="api-dot"></span>
+          <span class="api-text" id="apiStatusText">Gemma4 Active</span>
+        </div>
+        <button class="sidebar-collapse-btn" id="sidebarToggle" title="Collapse sidebar" aria-label="Toggle sidebar">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ─── MAIN CONTENT ──────────────────────────────────────────────── -->
+    <main class="main-content" id="mainContent" role="main">
+
+      <!-- ── TOPBAR ──────────────────────────────────────────────────── -->
+      <header class="topbar" role="banner">
+        <div class="topbar-left">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu" aria-expanded="false">
+            <span></span><span></span><span></span>
+          </button>
+          <div class="panel-breadcrumb">
+            <span class="breadcrumb-prefix">NEXUS //</span>
+            <span class="breadcrumb-active" id="panelTitle">CHAT</span>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <!-- Command Palette Launcher -->
+          <button class="btn-ghost btn-sm cmd-launcher-btn" id="btnOpenCmdPalette" title="Command Palette (Ctrl + K)">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span class="cmd-kbd">Ctrl+K</span>
+          </button>
+          <!-- Chat utilities -->
+          <button class="topbar-btn" id="btnExportChat" title="Export Chat (.md)" aria-label="Export chat history">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+              <polyline points="7 10 12 15 17 10"/>
+              <line x1="12" y1="15" x2="12" y2="3"/>
+            </svg>
+          </button>
+          <button class="btn-neon btn-sm" id="btnNewChatHeader" type="button" title="Start New Chat Thread" style="padding: 4px 10px; font-size: 11px; margin-right: 8px; border-radius: 12px; font-weight: 600;">
+            + New Chat
+          </button>
+          <button class="topbar-btn" id="btnClearChat" title="Clear Chat" aria-label="Clear chat messages">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="3 6 5 6 21 6"/>
+              <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/>
+            </svg>
+          </button>
+          <!-- System Metrics Badges -->
+          <div class="model-indicator glass-nano" id="latencyBadge" title="Latency">
+            <span class="model-dot" style="background:#00f3ff;"></span>
+            <span id="latencyText">-- ms</span>
+          </div>
+          <div class="model-indicator glass-nano" id="modelIndicator">
+            <span class="model-dot"></span>
+            <span id="modelName">gemma4:31b-cloud</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <!--  PANEL: CHAT                                                    -->
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <section class="panel panel--chat panel--active" id="panelChat" role="tabpanel" aria-label="Chat panel">
+
+        <!-- File chip (shown when file is attached) -->
+        <div class="file-chip-bar" id="fileChipBar" hidden>
+          <div class="file-chip" id="fileChip">
+            <span class="file-chip-icon">📄</span>
+            <span class="file-chip-name" id="fileChipName">document.pdf</span>
+            <span class="file-chip-pages" id="fileChipPages"></span>
+            <button class="file-chip-remove" id="fileChipRemove" aria-label="Remove file">✕</button>
+          </div>
+        </div>
+
+        <!-- Messages -->
+        <div class="chat-messages" id="chatMessages" role="log" aria-live="polite" aria-label="Conversation">
+          <!-- Welcome message -->
+          <div class="chat-welcome">
+            <div class="welcome-icon">
+              <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1">
+                <polygon points="12,2 22,7 22,17 12,22 2,17 2,7" fill="none" stroke="currentColor" stroke-width="1"/>
+                <circle cx="12" cy="12" r="3" fill="currentColor"/>
+              </svg>
+            </div>
+            <h1 class="welcome-title" data-text="NEXUS ONLINE">NEXUS ONLINE</h1>
+            <p class="welcome-sub">Powered by Gemma4 · Ask me anything or attach files.</p>
+            <div class="quick-actions">
+              <button class="quick-chip" data-prompt="I want to upload a PDF and analyze it">📄 Analyze a document</button>
+              <button class="quick-chip" data-prompt="Give me ideas to improve my last document">💡 Get ideas</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Composer -->
+        <div class="composer-wrap">
+          <form class="composer glass-panel" id="composer" novalidate>
+            <div class="composer-top">
+              <textarea
+                id="chatInput"
+                class="composer-input"
+                placeholder="Ask NEXUS anything... ↵ to send"
+                rows="1"
+                maxlength="8000"
+                aria-label="Chat input"
+                autocomplete="off"
+                spellcheck="true"
+              ></textarea>
+            </div>
+            <div class="composer-bottom">
+              <div class="composer-left-actions">
+                <button type="button" class="composer-action-btn" id="attachBtn" title="Attach Document (PDF / PPTX / DOCX)" aria-label="Attach file">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"/>
+                  </svg>
+                </button>
+                <button type="button" class="composer-action-btn" id="attachImgBtn" title="Attach Image (PNG / JPG / WEBP)" aria-label="Attach Image">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>
+                    <circle cx="8.5" cy="8.5" r="1.5"/>
+                    <polyline points="21 15 16 10 5 21"/>
+                  </svg>
+                </button>
+                <button type="button" class="composer-action-btn" id="screenCapBtn" title="Capture Desktop Screen & Analyze Vision" aria-label="Screen Capture">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                    <circle cx="12" cy="13" r="4"/>
+                  </svg>
+                </button>
+                <button type="button" class="composer-action-btn" id="ragToggleBtn" title="Toggle Multi-Doc RAG Vector Mode" aria-label="RAG Mode">
+                  <span style="font-size:12px; font-weight:bold; font-family:var(--font-mono);">🧠 RAG</span>
+                </button>
+                <button type="button" class="composer-action-btn" id="micBtn" title="Voice input" aria-label="Start voice input" aria-pressed="false">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/>
+                    <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
+                    <line x1="12" y1="19" x2="12" y2="23"/>
+                    <line x1="8" y1="23" x2="16" y2="23"/>
+                  </svg>
+                </button>
+                <span class="char-count" id="charCount">0 / 8000</span>
+              </div>
+              <div class="composer-right-actions">
+                <span class="composer-hint">↵ Send · Shift+↵ New line</span>
+                <button type="submit" class="send-btn" id="sendBtn" aria-label="Send message" title="Send">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                    <line x1="22" y1="2" x2="11" y2="13"/>
+                    <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </form>
+          <input type="file" id="fileInput" accept=".pdf,.pptx,.docx,.doc,.png,.jpg,.jpeg,.webp,.gif" hidden aria-label="File input" />
+          <input type="file" id="imageInput" accept=".png,.jpg,.jpeg,.webp,.gif" hidden aria-label="Image input" />
+        </div>
+
+        <!-- TTS / Audio bar -->
+        <div class="tts-bar glass-nano" id="ttsBar" hidden role="status" aria-live="polite">
+          <div class="tts-wave" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span>
+          </div>
+          <span class="tts-label" id="ttsLabel">Speaking...</span>
+          <button class="tts-stop" id="ttsStop" aria-label="Stop speech">■</button>
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <!--  PANEL: DOCUMENTS                                               -->
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <section class="panel panel--docs" id="panelDocs" role="tabpanel" aria-label="Documents panel" hidden>
+        <div class="docs-workspace">
+
+          <!-- LEFT SIDEBAR: File list + upload -->
+          <aside class="docs-sidebar glass-panel">
+            <!-- Mini upload button at top -->
+            <div class="docs-sidebar-header">
+              <span class="docs-sidebar-title">Files</span>
+              <div style="display: flex; gap: 6px; align-items: center;">
+                <button class="btn-neon btn-sm" id="docsUploadBtn" type="button" title="Upload file">+ Upload</button>
+                <button class="btn-ghost btn-sm" id="btnToggleSidebar" title="Toggle Sidebar" style="padding: 2px 6px; font-size: 10px;">◀</button>
+              </div>
+            </div>
+
+            <!-- Hidden file input for drag drop compatibility -->
+            <div id="uploadDropTarget" style="display:none;"></div>
+
+            <!-- File list -->
+            <div class="docs-file-list" id="docsGrid">
+              <div class="empty-state">
+                <span class="empty-icon">📂</span>
+                <p>No files yet</p>
+              </div>
+            </div>
+          </aside>
+
+          <!-- MAIN AREA: Large Document Viewer -->
+          <main class="docs-main" id="docsMain">
+            <!-- Document viewer (always active, dynamically showing contents or placeholder) -->
+            <div class="docs-viewer-wrapper" id="docViewer">
+              <!-- Thin top bar with file info -->
+              <div class="docs-viewer-topbar">
+                <span class="doc-viewer-icon" id="docViewerIcon">📄</span>
+                <span class="doc-viewer-name" id="docViewerName">No file selected</span>
+                <span class="doc-viewer-meta" id="docViewerMeta"></span>
+                <div class="docs-viewer-topbar-spacer"></div>
+                <button class="btn-ghost btn-sm" id="btnToggleOcrView" style="font-size:11px; margin-right:8px; display:none;" title="Toggle between PDF View and Extracted OCR Text View">🔤 Extracted OCR Text</button>
+                <button class="btn-ghost btn-sm" id="docViewerClose" aria-label="Close" style="display:none;">✕ Close</button>
+              </div>
+
+              <!-- Page navigation bar (shown for PDFs/PPTXs) -->
+              <div class="docs-viewer-pagination" id="docsPagination" style="display: none; align-items: center; justify-content: center; gap: 16px; padding: 6px; background: rgba(0, 0, 0, 0.2); border-bottom: 1px solid var(--glass-border); flex-shrink: 0;">
+                <button class="btn-ghost btn-sm" id="btnPrevPage" style="padding: 2px 8px; font-size: 11px;">◀ Prev Page</button>
+                <div class="page-indicator" style="font-size: 12px; font-family: var(--font-mono); display: flex; align-items: center; gap: 6px;">
+                  Page <input type="number" id="viewerPageInput" value="1" min="1" max="1" style="width: 50px; background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--r-sm); color: var(--text-primary); text-align: center; font-family: var(--font-mono); outline: none; padding: 1px;" /> of <span id="viewerTotalPages">1</span>
+                </div>
+                <button class="btn-ghost btn-sm" id="btnNextPage" style="padding: 2px 8px; font-size: 11px;">Next Page ▶</button>
+              </div>
+
+              <!-- Document content fills remaining height -->
+              <div class="docs-viewer-content" id="docTextContent">
+                <div style="display:flex; align-items:center; justify-content:center; height:100%; color:var(--text-muted); font-size: 13px;">
+                  No file selected. Please select a file from the sidebar or click "+ Upload".
+                </div>
+              </div>
+            </div>
+          </main>
+
+          <!-- RIGHT PANEL: AI Tools -->
+          <aside class="docs-ai-panel glass-panel" id="docAiPanel">
+            <div class="docs-sidebar-header" style="justify-content: space-between;">
+              <span class="docs-sidebar-title">🤖 AI Tools</span>
+              <select id="aiScopeSelect" style="background: rgba(255,255,255,0.05); border: 1px solid var(--glass-border); border-radius: var(--r-sm); color: var(--text-primary); font-size: 11px; padding: 2px 4px; outline: none; font-family: var(--font-mono); cursor: pointer;">
+                <option value="page" selected>Current Page</option>
+                <option value="full">Full Doc</option>
+              </select>
+            </div>
+
+            <!-- AI action buttons (rendered dynamically per file type) -->
+            <div class="doc-ai-actions" id="docViewerActions">
+              <div class="ai-tools-placeholder">
+                <p>Open a file to use AI tools</p>
+              </div>
+            </div>
+
+            <!-- AI output -->
+            <div class="doc-viewer-output" id="docViewerOutput">
+              <div class="output-placeholder">
+                <span>Select an action above</span>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </section>
+
+
+
+
+
+
+
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <!--  PANEL: COMMUNITY FEED                                          -->
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <section class="panel panel--feed" id="panelFeed" role="tabpanel" aria-label="Community Feed panel" hidden>
+        <div class="panel-inner panel-inner--feed">
+
+          <!-- Feed Hero Banner -->
+          <div class="feed-hero-banner">
+            <h1 class="feed-hero-title">Community Knowledge Feed</h1>
+            <p class="feed-hero-sub">Explore, learn, and upvote AI solutions, document analyses, and interactive mindmaps shared by creators.</p>
+            
+            <!-- Quick Stat Counters -->
+            <div class="feed-hero-stats">
+              <span class="feed-hero-stat-chip" id="chipSolutionsCount">📗 <span>0 Solutions</span></span>
+              <span class="feed-hero-stat-chip" id="chipMindmapCount">🧠 <span>Interactive Mindmaps</span></span>
+              <span class="feed-hero-stat-chip" id="chipMatchingCount">🔍 <span>0 Matching</span></span>
+            </div>
+          </div>
+
+          <!-- Filter Panel (Categories + Trending Topics) -->
+          <div class="feed-filter-panel glass-panel">
+            <div class="feed-category-bar">
+              <button class="feed-cat-chip feed-cat-chip--active" data-cat="all" id="feedCatAll">✨ All Posts</button>
+              <button class="feed-cat-chip" data-cat="top" id="feedCatTop">🔥 Top Rated</button>
+              <button class="feed-cat-chip" data-cat="mindmap" id="feedCatMindmap">🧠 Mindmaps</button>
+              <button class="feed-cat-chip" data-cat="image" id="feedCatImage">🖼️ Image OCR</button>
+              <button class="feed-cat-chip" data-cat="document" id="feedCatDoc">📄 Document Analysis</button>
+              <button class="feed-cat-chip" data-cat="saved" id="feedCatSaved">🔖 Saved Posts</button>
+            </div>
+
+            <div class="feed-tags-bar">
+              <span class="feed-tags-label">🔥 Trending Topics:</span>
+              <button class="feed-tag-pill" data-tag="DSEStock">#DSEStock</button>
+              <button class="feed-tag-pill" data-tag="AIMindmap">#AIMindmap</button>
+              <button class="feed-tag-pill" data-tag="PDFExtractor">#PDFExtractor</button>
+              <button class="feed-tag-pill" data-tag="FinancialReport">#FinancialReport</button>
+              <button class="feed-tag-pill" data-tag="SystemArchitecture">#SystemArchitecture</button>
+            </div>
+          </div>
+
+          <!-- Controls Bar (Search, Sort, Share Action) -->
+          <div class="feed-controls-bar glass-panel">
+            <div class="feed-search-wrap">
+              <span class="feed-search-icon">🔍</span>
+              <input type="search" class="feed-search-input" id="feedSearchInput" placeholder="Search problems, topics, or @authors..." aria-label="Search feed" />
+            </div>
+            <div class="feed-actions-wrap">
+              <select class="feed-sort-select" id="feedSortSelect" aria-label="Sort feed">
+                <option value="newest" selected>Newest First</option>
+                <option value="top">Highest Rated</option>
+              </select>
+              <button class="btn-neon btn-sm btn-feed-share" id="btnOpenShareModal">🌐 Share Solution</button>
+            </div>
+          </div>
+
+          <!-- Feed Cards Grid -->
+          <div class="feed-grid" id="feedGridContainer">
+            <!-- Rendered dynamically by app.js -->
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <!--  PANEL: TEAMS HUB                                               -->
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <section class="panel panel--teams" id="panelTeams" role="tabpanel" aria-label="Teams Hub panel" hidden>
+        <div class="panel-inner panel-inner--teams">
+
+          <!-- Teams Hero Banner -->
+          <div class="teams-hero-banner">
+            <h1 class="teams-hero-title">Teams Hub</h1>
+            <p class="teams-hero-sub">Collaborate, share AI solutions, and grow together as a team.</p>
+          </div>
+
+          <!-- Quick Team Overview Metrics Bar -->
+          <div class="teams-metrics-grid">
+            <div class="teams-metric-card glass-panel">
+              <span class="metric-icon">👥</span>
+              <div class="metric-details">
+                <span class="metric-value" id="statTeamMembers">3 Active</span>
+                <span class="metric-label">Team Members</span>
+              </div>
+            </div>
+            <div class="teams-metric-card glass-panel">
+              <span class="metric-icon">💡</span>
+              <div class="metric-details">
+                <span class="metric-value" id="statTeamSolutions">12 Solved</span>
+                <span class="metric-label">AI Solutions</span>
+              </div>
+            </div>
+            <div class="teams-metric-card glass-panel">
+              <span class="metric-icon">🧠</span>
+              <div class="metric-details">
+                <span class="metric-value" id="statTeamMindmaps">4 Graphs</span>
+                <span class="metric-label">Mindmaps Shared</span>
+              </div>
+            </div>
+            <div class="teams-metric-card glass-panel">
+              <span class="metric-icon">⚡</span>
+              <div class="metric-details">
+                <span class="metric-value" style="color:var(--green);" id="statTeamHealth">98% Active</span>
+                <span class="metric-label">Team Activity</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Controls Bar (Team Selector, Filter Tabs & Actions) -->
+          <div class="teams-controls-bar glass-panel">
+            <div class="teams-select-wrap">
+              <span class="team-select-icon">🛡️</span>
+              <select class="teams-select-dropdown" id="teamSelectDropdown" aria-label="Select Team">
+                <option value="team_ahcadil" selected>ahcadil</option>
+              </select>
+            </div>
+
+            <div class="teams-filter-tabs">
+              <button class="team-tab-btn team-tab-btn--active" data-filter="all" id="tabTeamAll">All Solutions</button>
+              <button class="team-tab-btn" data-filter="mindmap" id="tabTeamMindmaps">🧠 Mindmaps</button>
+              <button class="team-tab-btn" data-filter="document" id="tabTeamDocs">📄 Docs</button>
+              <button class="team-tab-btn" data-filter="image" id="tabTeamImages">🖼️ Images</button>
+            </div>
+
+            <div class="teams-controls-right">
+              <button class="btn-neon btn-sm" id="btnShareToTeam">🌐 Share Solution</button>
+              <button class="btn-ghost btn-sm" id="btnOpenCreateTeamModal">➕ Create Team</button>
+            </div>
+          </div>
+
+          <!-- Main Teams Grid Layout -->
+          <div class="teams-main-grid">
+
+            <!-- Left Column: Team Solved Problems Feed -->
+            <div class="teams-feed-col">
+              <div class="teams-feed-header">
+                <h3 class="teams-feed-title" id="teamFeedTitle">☕ <span id="teamFeedName">ahcadil</span> Team Activity & Solutions Feed</h3>
+                <span class="teams-feed-subtitle">Problems solved using NEXUS AI by team members</span>
+              </div>
+              
+              <div class="teams-feed-list" id="teamFeedList">
+                <!-- Rendered dynamically by app.js -->
+              </div>
+            </div>
+
+            <!-- Right Column: Team Card & Member Directory -->
+            <div class="teams-sidebar-col">
+
+              <!-- Active Team Card -->
+              <div class="team-info-card glass-panel">
+                <div class="team-info-top">
+                  <div class="team-shield-icon">🛡️</div>
+                  <div class="team-title-wrap">
+                    <h3 class="team-card-name" id="teamCardName">ahcadil</h3>
+                    <span class="team-created-date">Created 2026-04-15</span>
+                  </div>
+                </div>
+                <div class="team-info-meta">
+                  <span class="team-members-badge" id="teamMemberCountBadge">👥 3 members</span>
+                  <span class="team-role-badge" id="teamRoleBadge">CREATOR</span>
+                </div>
+              </div>
+
+              <!-- Members Directory -->
+              <div class="team-members-box glass-panel">
+                <div class="members-box-header">
+                  <span class="section-label">TEAM MEMBERS & ROLES</span>
+                  <span class="online-indicator-pill"><span class="online-dot"></span> 3 Online</span>
+                </div>
+                
+                <div class="team-members-list" id="teamMembersList">
+                  <!-- Rendered dynamically by app.js -->
+                </div>
+                
+                <button class="btn-ghost btn-sm btn-invite-member" id="btnOpenInviteModal">
+                  <span>✉️</span> Invite Team Member
+                </button>
+              </div>
+
+              <!-- Quick Team Tip -->
+              <div class="glass-nano" style="padding:14px; border-radius:14px; border:1px solid rgba(0,243,255,0.15); display:flex; gap:10px; align-items:flex-start;">
+                <span style="font-size:16px;">💡</span>
+                <p style="font-size:11px; color:var(--text-secondary); line-height:1.4;">
+                  <strong>Pro Tip:</strong> Click <code style="color:var(--cyan);">🌐 Share</code> on any AI response in Chat or Mindmap Studio to instantly post it to your Team Feed.
+                </p>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+      </section>
+
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <!--  PANEL: SETTINGS                                                -->
+      <!-- ═══════════════════════════════════════════════════════════════ -->
+      <section class="panel panel--settings" id="panelSettings" role="tabpanel" aria-label="Settings panel" hidden>
+        <div class="panel-inner">
+          <div class="settings-grid">
+
+            <!-- API Config -->
+            <div class="settings-card glass-panel">
+              <div class="settings-card-header">
+                <span class="settings-icon">🤖</span>
+                <h3>AI Model</h3>
+              </div>
+              <div class="settings-body">
+                <div class="settings-field">
+                  <label class="settings-label" for="aiProviderSelect">AI Provider</label>
+                  <select class="settings-input" id="aiProviderSelect">
+                    <option value="ollama" selected>Ollama (Local - Gemma4)</option>
+                    <option value="openai">OpenAI (Cloud)</option>
+                    <option value="custom">Custom API Provider (OpenAI Compatible)</option>
+                  </select>
+                </div>
+                <!-- OpenAI Fields -->
+                <div id="openaiFields" hidden>
+                  <div class="settings-field">
+                    <label class="settings-label" for="apiKeyInput">OpenAI API Key</label>
+                    <div class="settings-input-wrap">
+                      <input type="password" class="settings-input" id="apiKeyInput" placeholder="sk-proj-..." autocomplete="off" />
+                      <button class="btn-ghost btn-sm" id="apiKeyToggle" type="button">Show</button>
+                    </div>
+                  </div>
+                  <div class="settings-field">
+                    <label class="settings-label" for="modelDeepSelect">Deep Model</label>
+                    <select class="settings-input" id="modelDeepSelect">
+                      <option value="gemma4" selected>Gemma4 (Local)</option>
+                      <option value="gpt-4o">GPT-4o</option>
+                      <option value="gpt-4o-mini">GPT-4o Mini</option>
+                    </select>
+                  </div>
+                  <div class="settings-field">
+                    <label class="settings-label" for="modelFastSelect">Fast Model</label>
+                    <select class="settings-input" id="modelFastSelect">
+                      <option value="gemma4" selected>Gemma4 (Local)</option>
+                      <option value="gpt-4o-mini">GPT-4o Mini</option>
+                    </select>
+                  </div>
+                </div>
+                <!-- Ollama Fields -->
+                <div id="ollamaFields">
+                  <div class="settings-field">
+                    <label class="settings-label" for="ollamaEndpointInput">Ollama Endpoint / URL</label>
+                    <input type="text" class="settings-input" id="ollamaEndpointInput" placeholder="http://localhost:11434" value="http://localhost:11434" />
+                  </div>
+                  <div class="settings-field">
+                    <label class="settings-label" for="ollamaModelInput">Ollama Model</label>
+                    <input type="text" class="settings-input" id="ollamaModelInput" placeholder="gemma4:31b-cloud" value="gemma4:31b-cloud" />
+                  </div>
+                  <div class="settings-field">
+                    <label class="settings-label" for="ollamaApiKeyInput">Ollama API Key / Cloud Token (Optional)</label>
+                    <input type="password" class="settings-input" id="ollamaApiKeyInput" placeholder="Bearer token for Ollama Cloud/remote server" autocomplete="off" />
+                  </div>
+                </div>
+                <!-- Custom Fields -->
+                <div id="customFields" hidden>
+                  <div class="settings-field">
+                    <label class="settings-label" for="customBaseUrlInput">Custom API Base URL / Endpoint</label>
+                    <input type="text" class="settings-input" id="customBaseUrlInput" placeholder="https://api.yourprovider.com/v1" />
+                  </div>
+                  <div class="settings-field">
+                    <label class="settings-label" for="customApiKeyInput">Custom API Key</label>
+                    <input type="password" class="settings-input" id="customApiKeyInput" placeholder="Enter custom provider API key" autocomplete="off" />
+                  </div>
+                  <div style="margin-bottom: var(--space-4);">
+                    <button type="button" class="btn-ghost btn-sm" id="btnFetchCustomModels" style="width: 100%; justify-content: center; padding: 8px;">⚡ Fetch Available Models</button>
+                  </div>
+                  <div class="settings-field">
+                    <label class="settings-label" for="customModelSelect">Select Custom Model</label>
+                    <select class="settings-input" id="customModelSelect">
+                      <option value="">Fetch models first...</option>
+                    </select>
+                  </div>
+                </div>
+                <button class="btn-neon settings-save-btn" id="saveApiConfig">Save Config</button>
+              </div>
+            </div>
+
+            <!-- Voice Config -->
+            <div class="settings-card glass-panel">
+              <div class="settings-card-header">
+                <span class="settings-icon">🎙️</span>
+                <h3>Voice</h3>
+              </div>
+              <div class="settings-body">
+                <div class="settings-field">
+                  <label class="settings-label" for="azureKeyInput">Azure Speech Key</label>
+                  <input type="password" class="settings-input" id="azureKeyInput" placeholder="Optional — enables best quality TTS" />
+                </div>
+                <div class="settings-field">
+                  <label class="settings-label" for="voiceSelect">TTS Voice</label>
+                  <select class="settings-input" id="voiceSelect">
+                    <option value="en-US-JennyNeural">Jenny (EN Female)</option>
+                    <option value="en-US-GuyNeural">Guy (EN Male)</option>
+                    <option value="bn-BD-NabanitaNeural">Nabanita (BN Female)</option>
+                    <option value="bn-BD-PradeepNeural">Pradeep (BN Male)</option>
+                  </select>
+                </div>
+                <div class="settings-toggle-row">
+                  <label class="settings-label" for="autoSpeakToggle">Auto-speak replies</label>
+                  <label class="toggle-switch">
+                    <input type="checkbox" id="autoSpeakToggle" checked />
+                    <span class="toggle-slider"></span>
+                  </label>
+                </div>
+              </div>
+            </div>
+
+            <!-- Theme Accent -->
+            <div class="settings-card glass-panel">
+              <div class="settings-card-header">
+                <span class="settings-icon">🎨</span>
+                <h3>Holo Accent</h3>
+              </div>
+              <div class="settings-body">
+                <div class="settings-field">
+                  <label class="settings-label" for="themeSelect">Accent Color</label>
+                  <select class="settings-input" id="themeSelect">
+                    <option value="cyan" selected>Neon Cyan (Default)</option>
+                    <option value="purple">Vibrant Purple</option>
+                    <option value="green">Cyber Green</option>
+                    <option value="amber">Warm Amber</option>
+                  </select>
+                </div>
+                <p class="settings-hint">Changes the holographic HUD color scheme instantly.</p>
+              </div>
+            </div>
+
+            <!-- About -->
+            <div class="settings-card glass-panel">
+              <div class="settings-card-header">
+                <span class="settings-icon">ℹ️</span>
+                <h3>About NEXUS</h3>
+              </div>
+              <div class="settings-body settings-about">
+                <div class="about-version">
+                  <span class="version-label">Version</span>
+                  <span class="version-value neon-text">1.0.0</span>
+                </div>
+                <div class="about-version">
+                  <span class="version-label">Model</span>
+                  <span class="version-value neon-text">Gemma4</span>
+                </div>
+                <div class="about-version">
+                  <span class="version-label">Storage</span>
+                  <span class="version-value" id="storageInfo">Local SQLite</span>
+                </div>
+                <p class="settings-hint">All data is stored locally on your PC. Nothing is uploaded to external servers except AI API calls.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  NOTEBOOKLM-STYLE MIND MAP STUDIO MODAL                             -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="mindmap-modal-overlay" id="mindmapModal" hidden>
+    <div class="mindmap-window glass-panel">
+
+      <!-- Header Toolbar -->
+      <header class="mindmap-header">
+        <div class="mindmap-header-left">
+          <div class="mindmap-badge">
+            <span class="badge-icon">🧠</span>
+            <span class="badge-title">NEXUS MindMap Studio</span>
+          </div>
+          <span class="mindmap-doc-title" id="mindmapDocTitle">Document Concept Graph</span>
+        </div>
+
+        <div class="mindmap-header-tools">
+          <div class="mindmap-tool-group">
+            <button class="btn-ghost btn-sm" id="mmZoomIn" title="Zoom In">+</button>
+            <button class="btn-ghost btn-sm" id="mmZoomReset" title="Fit View">100%</button>
+            <button class="btn-ghost btn-sm" id="mmZoomOut" title="Zoom Out">-</button>
+          </div>
+          <div class="mindmap-tool-group">
+            <button class="btn-ghost btn-sm" id="mmExpandAll" title="Expand All Branches">Expand All</button>
+            <button class="btn-ghost btn-sm" id="mmCollapseAll" title="Collapse All">Collapse</button>
+          </div>
+          <div class="mindmap-tool-group">
+            <button class="btn-neon btn-sm" id="mmSaveBtn" title="Save Mindmap to Document Database" style="background:linear-gradient(135deg, rgba(0,255,136,0.2) 0%, rgba(0,243,255,0.2) 100%); border:1px solid rgba(0,255,136,0.4); color:#00ff88;">💾 Save Graph</button>
+            <button class="btn-ghost btn-sm" id="mmRegenBtn" title="Re-generate fresh mindmap from AI">🔄 Regenerate</button>
+            <button class="btn-neon btn-sm" id="mmExportPng" title="Export as Image">📷 Export Image</button>
+          </div>
+          <button class="btn-ghost btn-sm mindmap-close-btn" id="mmCloseBtn" title="Close Window">✕</button>
+        </div>
+      </header>
+
+      <!-- Main Canvas Body (Split into Viewport + Inspector) -->
+      <div class="mindmap-body">
+
+        <!-- Canvas Viewport -->
+        <div class="mindmap-viewport" id="mindmapViewport">
+          <!-- Canvas Hint -->
+          <div class="mindmap-hint-bar">
+            <span>💡 Click node to expand/inspect · Drag to pan · Scroll to zoom</span>
+          </div>
+
+          <!-- Loading Spinner -->
+          <div class="mindmap-loading" id="mindmapLoading" hidden>
+            <div class="loader-ring"></div>
+            <p>Analyzing document & building Concept Graph...</p>
+          </div>
+
+          <!-- Interactive Graph Canvas Container -->
+          <div class="mindmap-canvas-layer" id="mindmapCanvasLayer">
+            <svg class="mindmap-svg-layer" id="mindmapSvgLayer"></svg>
+            <div class="mindmap-nodes-layer" id="mindmapNodesLayer"></div>
+          </div>
+        </div>
+
+        <!-- Node Inspector Drawer (Right Side) -->
+        <aside class="mindmap-inspector" id="mindmapInspector" hidden>
+          <div class="inspector-header">
+            <span class="inspector-type-badge" id="inspType">CONCEPT</span>
+            <button class="btn-ghost btn-sm" id="inspClose">✕</button>
+          </div>
+          <h3 class="inspector-title" id="inspTitle">Select a concept node</h3>
+          <div class="inspector-section">
+            <span class="section-label">EXPLANATION</span>
+            <p class="inspector-desc" id="inspDesc">Click on any node in the mind map to view details and page citations.</p>
+          </div>
+          <div class="inspector-section" id="inspCitationWrap">
+            <span class="section-label">SOURCE CITATION</span>
+            <div class="citation-pill" id="inspCitation">Page —</div>
+          </div>
+        </aside>
+
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  FEED POST DETAIL MODAL                                             -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="feed-modal-overlay" id="feedDetailModal" hidden role="dialog" aria-modal="true">
+    <div class="feed-modal-window glass-panel">
+      <div class="feed-modal-header">
+        <div class="feed-modal-author">
+          <div class="author-avatar-badge">👤</div>
+          <div class="author-details">
+            <span class="author-handle" id="detailAuthorHandle">@ahcadil</span>
+            <span class="feed-badge" id="detailBadge">NEW</span>
+          </div>
+        </div>
+        <button class="btn-ghost btn-sm" id="closeFeedDetailModal">✕</button>
+      </div>
+
+      <div class="feed-modal-body">
+        <h2 class="feed-modal-title" id="detailTitle">Post Title</h2>
+        <div class="feed-attachment-preview" id="detailAttachmentWrap" hidden></div>
+        
+        <div class="feed-modal-section">
+          <span class="section-label">🤖 AI SOLUTION & CONVERSATION</span>
+          <div class="feed-modal-solution markdown-body" id="detailSolution"></div>
+        </div>
+      </div>
+
+      <div class="feed-modal-footer">
+        <div class="vote-actions">
+          <button class="btn-vote btn-upvote" id="btnDetailUpvote">▲ <span id="detailUpvoteCount">0</span></button>
+          <button class="btn-vote btn-downvote" id="btnDetailDownvote">▼ <span id="detailDownvoteCount">0</span></button>
+        </div>
+        <button class="btn-ghost btn-sm" id="btnDetailClose">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  SHARE TO FEED MODAL                                                -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="feed-modal-overlay" id="sharePostModal" hidden role="dialog" aria-modal="true">
+    <div class="feed-modal-window glass-panel share-modal-window">
+      <div class="feed-modal-header">
+        <h3 style="color:#fff; font-size:15px; font-weight:700;">🌐 Share Solution to Community Feed</h3>
+        <button class="btn-ghost btn-sm" id="closeShareModal">✕</button>
+      </div>
+
+      <form class="share-modal-form" id="sharePostForm" style="display:flex; flex-direction:column; gap:14px; margin-top:12px;">
+        <div class="settings-field">
+          <label class="settings-label" for="shareTitleInput">Problem / Prompt Title</label>
+          <input type="text" class="settings-input" id="shareTitleInput" placeholder="e.g., How to calculate stock indicators from chart?" required />
+        </div>
+
+        <div class="settings-field">
+          <label class="settings-label" for="shareTypeSelect">Post Type</label>
+          <select class="settings-input" id="shareTypeSelect">
+            <option value="chat" selected>💬 Chat Conversation</option>
+            <option value="document">📄 Document Analysis</option>
+            <option value="mindmap">🧠 Mindmap / Concept Graph</option>
+            <option value="image">🖼️ Image / Visual Analysis</option>
+          </select>
+        </div>
+
+        <div class="settings-field">
+          <label class="settings-label" for="shareAttachmentInput">Image URL or Attachment Label (Optional)</label>
+          <input type="text" class="settings-input" id="shareAttachmentInput" placeholder="https://... or filename.pdf" />
+        </div>
+
+        <div class="settings-field">
+          <label class="settings-label" for="shareResponseInput">AI Answer / Solution Text</label>
+          <textarea class="settings-input" id="shareResponseInput" rows="5" placeholder="Paste or type the AI response solution here..."></textarea>
+        </div>
+
+        <div class="share-modal-actions" style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+          <button type="button" class="btn-ghost" id="btnCancelShare">Cancel</button>
+          <button type="submit" class="btn-neon" id="btnSubmitShare">Publish to Feed</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  CREATE TEAM MODAL                                                  -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="feed-modal-overlay" id="createTeamModal" hidden role="dialog" aria-modal="true">
+    <div class="feed-modal-window glass-panel share-modal-window">
+      <div class="feed-modal-header">
+        <h3 style="color:#fff; font-size:15px; font-weight:700;">➕ Create New Team</h3>
+        <button class="btn-ghost btn-sm" id="closeCreateTeamModal">✕</button>
+      </div>
+
+      <form class="share-modal-form" id="createTeamForm" style="display:flex; flex-direction:column; gap:14px; margin-top:12px;">
+        <div class="settings-field">
+          <label class="settings-label" for="teamNameInput">Team Name</label>
+          <input type="text" class="settings-input" id="teamNameInput" placeholder="e.g., AI Research Squad, Devs Hub" required />
+        </div>
+
+        <div class="settings-field">
+          <label class="settings-label" for="teamCreatorInput">Creator Handle</label>
+          <input type="text" class="settings-input" id="teamCreatorInput" value="@ahcadil" required />
+        </div>
+
+        <div class="share-modal-actions" style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+          <button type="button" class="btn-ghost" id="btnCancelCreateTeam">Cancel</button>
+          <button type="submit" class="btn-neon" id="btnSubmitCreateTeam">Create Team</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  INVITE MEMBER MODAL                                                -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="feed-modal-overlay" id="inviteMemberModal" hidden role="dialog" aria-modal="true">
+    <div class="feed-modal-window glass-panel share-modal-window">
+      <div class="feed-modal-header">
+        <h3 style="color:#fff; font-size:15px; font-weight:700;">✉️ Invite Member to Team</h3>
+        <button class="btn-ghost btn-sm" id="closeInviteMemberModal">✕</button>
+      </div>
+
+      <form class="share-modal-form" id="inviteMemberForm" style="display:flex; flex-direction:column; gap:14px; margin-top:12px;">
+        <div class="settings-field">
+          <label class="settings-label" for="inviteHandleInput">Member Handle or Username</label>
+          <input type="text" class="settings-input" id="inviteHandleInput" placeholder="e.g., @mimchy, @cyberdev" required />
+        </div>
+
+        <div class="settings-field">
+          <label class="settings-label">Instant Invite Link</label>
+          <div style="display:flex; gap:8px;">
+            <input type="text" class="settings-input" id="inviteLinkInput" value="https://nexus.ai/invite?team=ahcadil" readonly />
+            <button type="button" class="btn-ghost btn-sm" id="btnCopyInviteLink">📋 Copy</button>
+          </div>
+        </div>
+
+        <div class="share-modal-actions" style="display:flex; justify-content:flex-end; gap:10px; margin-top:8px;">
+          <button type="button" class="btn-ghost" id="btnCancelInvite">Cancel</button>
+          <button type="submit" class="btn-neon" id="btnSubmitInvite">Send Invite</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  COMMAND PALETTE MODAL (CTRL + K)                                   -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="cmd-palette-overlay" id="commandPalette" hidden role="dialog" aria-modal="true" aria-label="Command Palette">
+    <div class="cmd-palette glass-panel">
+      <div class="cmd-palette-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"/>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+        </svg>
+        <input type="text" class="cmd-palette-input" id="cmdInput" placeholder="Type a command or search... (Esc to close)" autocomplete="off" />
+        <span class="cmd-palette-badge">ESC</span>
+      </div>
+      <div class="cmd-palette-results" id="cmdResults">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  GLOBAL TOAST NOTIFICATIONS                                         -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="toast-container" id="toastContainer" role="alert" aria-live="assertive"></div>
+
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <!--  GLOBAL LOADING INDICATOR                                           -->
+  <!-- ═══════════════════════════════════════════════════════════════════ -->
+  <div class="global-loader" id="globalLoader" hidden>
+    <div class="loader-ring"></div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="app.js?v=16" defer></script>
+</body>
+</html>
