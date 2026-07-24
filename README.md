@@ -102,7 +102,6 @@ npm run dev
 | [docs/UI_DESIGN_SYSTEM.md](./docs/UI_DESIGN_SYSTEM.md) | Glassmorphic CSS design tokens and component rules |
 | [docs/BACKEND_API.md](./docs/BACKEND_API.md) | Express REST API endpoints |
 | [docs/PDF_OFFICE_READER.md](./docs/PDF_OFFICE_READER.md) | PDF spectrum scanner & OCR reader implementation |
-| [docs/MUSIC_INTEGRATION.md](./docs/MUSIC_INTEGRATION.md) | YouTube music player integration |
 | [docs/LLM_CONFIG.md](./docs/LLM_CONFIG.md) | LLM configuration, tools, and prompts |
 | [docs/DATABASE_SCHEMA.md](./docs/DATABASE_SCHEMA.md) | SQLite database tables & chunk schema |
 | [docs/ROADMAP.md](./docs/ROADMAP.md) | Feature roadmap |
