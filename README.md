@@ -18,6 +18,9 @@ NEXUS is a desktop AI companion that reads your files, manages your documents, a
 
 ---
 
+<img width="959" height="472" alt="Screenshot 2026-07-24 192212" src="https://github.com/user-attachments/assets/1ba49879-0356-4d20-8613-72be2e03e193" />
+
+
 ## 🏗️ Project Structure
 
 ```
