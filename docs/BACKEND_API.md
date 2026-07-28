@@ -6,14 +6,17 @@ All backend API endpoints are served on `http://localhost:8000`.
 
 ## 🤖 1. AI Chat & SSE Streaming
 
-### `POST /api/chat/stream`
-Main conversational AI endpoint. Processes prompts with RAG vector search context and returns a **Server-Sent Event (SSE)** stream.
+### `POST /api/agent/stream` (Alias: `POST /api/chat/stream`)
+Main conversational AI endpoint. Processes user prompts with local RAG vector search context and returns a **Server-Sent Event (SSE)** stream.
 
 **Request Body:**
 ```json
 {
-  "prompt": "Summarize the key mathematical formulas from page 3 of my PDF",
-  "file_id": "c3f7964c"
+  "message": "Summarize the key mathematical formulas from page 3 of my PDF",
+  "user_id": "local",
+  "file_id": "c3f7964c",
+  "use_rag": true,
+  "history": []
 }
 ```
 

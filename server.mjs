@@ -33,7 +33,11 @@ const activeConnections = new Set();
 
 function broadcastSSE(event) {
   for (const client of activeConnections) {
-    client.write(`data: ${JSON.stringify(event)}\n\n`);
+    if (!client.writableEnded) {
+      client.write(`data: ${JSON.stringify(event)}\n\n`);
+    } else {
+      activeConnections.delete(client);
+    }
   }
 }
 
@@ -89,7 +93,7 @@ async function ensureAllFilesIndexed() {
 
 // ── 1. AI Chat & SSE Streaming Endpoints ─────────────────────
 
-app.post("/api/agent/stream", async (req, res) => {
+async function handleAgentStream(req, res) {
   const {
     user_id = "local",
     message,
@@ -99,6 +103,7 @@ app.post("/api/agent/stream", async (req, res) => {
     use_rag = false   // ← parse use_rag from body
   } = req.body;
 
+
   res.setHeader("Content-Type", "text/event-stream");
   res.setHeader("Cache-Control", "no-cache");
   res.setHeader("Connection", "keep-alive");
@@ -106,19 +111,35 @@ app.post("/api/agent/stream", async (req, res) => {
 
   activeConnections.add(res);
 
+  // Clean up on client disconnect to avoid memory leaks and write-after-close errors
+  req.on("close", () => {
+    activeConnections.delete(res);
+  });
+
   const sendEvent = (evt) => {
-    res.write(`data: ${JSON.stringify(evt)}\n\n`);
+    if (!res.writableEnded) {
+      res.write(`data: ${JSON.stringify(evt)}\n\n`);
+    }
   };
 
   const cleanHistory = history.map(h => ({
     role: h.role,
     content: h.content
   }));
+
+  if (!message || typeof message !== "string" || !message.trim()) {
+    sendEvent({ type: "delta", text: "⚠️ Please enter a message." });
+    sendEvent({ type: "done" });
+    activeConnections.delete(res);
+    if (!res.writableEnded) res.end();
+    return;
+  }
+
   cleanHistory.push({ role: "user", content: message });
 
   // Record user message and ensure conversation thread exists
   db.addMessage(user_id, "user", message);
-  db.createConversation(message.slice(0, 45), "local", user_id);
+  db.createConversation(message.slice(0, 45), user_id);
 
   const route = llm.chooseRoute(message);
 
@@ -427,8 +448,14 @@ app.post("/api/agent/stream", async (req, res) => {
   }
 
   activeConnections.delete(res);
-  res.end();
-});
+  if (!res.writableEnded) {
+    res.end();
+  }
+}
+
+app.post("/api/agent/stream", handleAgentStream);
+app.post("/api/chat/stream", handleAgentStream);
+
 
 // ── 2. File Upload & Extraction API ──────────────────────────
 
@@ -1148,7 +1175,7 @@ app.post("/api/transcribe", upload.single("audio"), async (req, res) => {
 
       if (response.ok) {
         unlinkSync(path);
-        const data = await response.ok ? await response.json() : null;
+        const data = await response.json();
         if (data && data.text) {
           res.json({ text: data.text });
           return;

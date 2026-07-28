@@ -8,7 +8,20 @@ All application state, document vector chunks, and conversation histories are st
 
 ```sql
 -- ─────────────────────────────────────────────────
--- 1. CHAT MESSAGES (Conversation Memory)
+-- 1. CONVERSATION THREADS (Chat Threads)
+-- ─────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS conversations (
+  id         TEXT PRIMARY KEY,
+  title      TEXT,
+  user_id    TEXT DEFAULT 'local',
+  updated_at INTEGER,
+  created_at INTEGER
+);
+CREATE INDEX IF NOT EXISTS ix_conv_user ON conversations(user_id, updated_at);
+
+
+-- ─────────────────────────────────────────────────
+-- 2. CHAT MESSAGES (Conversation Memory)
 -- ─────────────────────────────────────────────────
 CREATE TABLE IF NOT EXISTS messages (
   id       INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -18,6 +31,7 @@ CREATE TABLE IF NOT EXISTS messages (
   ts       INTEGER   -- Unix timestamp (ms)
 );
 CREATE INDEX IF NOT EXISTS ix_msg_user ON messages(user_id, ts);
+
 
 
 -- ─────────────────────────────────────────────────
@@ -72,6 +86,22 @@ CREATE TABLE IF NOT EXISTS kv (
   v   TEXT,   -- JSON string
   ts  INTEGER
 );
+
+
+-- ─────────────────────────────────────────────────
+-- 6. MUSIC FAVORITES (Audio Tracks)
+-- ─────────────────────────────────────────────────
+CREATE TABLE IF NOT EXISTS music_favorites (
+  id         TEXT PRIMARY KEY,
+  title      TEXT,
+  artist     TEXT DEFAULT '',
+  source     TEXT DEFAULT 'youtube',
+  source_id  TEXT DEFAULT '',
+  thumbnail  TEXT DEFAULT '',
+  ts         INTEGER
+);
+CREATE INDEX IF NOT EXISTS ix_music_ts ON music_favorites(ts);
+
 
 
 -- ─────────────────────────────────────────────────

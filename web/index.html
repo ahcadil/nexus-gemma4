@@ -429,44 +429,95 @@
         </div>
       </section>
 
-
-
-
-
-
-
       <!-- ═══════════════════════════════════════════════════════════════ -->
-      <!--  PANEL: COMMUNITY FEED                                          -->
+      <!--  PANEL: COMMUNITY FEED (REDESIGNED)                             -->
       <!-- ═══════════════════════════════════════════════════════════════ -->
       <section class="panel panel--feed" id="panelFeed" role="tabpanel" aria-label="Community Feed panel" hidden>
         <div class="panel-inner panel-inner--feed">
 
-          <!-- Feed Hero Banner -->
-          <div class="feed-hero-banner">
-            <h1 class="feed-hero-title">Community Knowledge Feed</h1>
-            <p class="feed-hero-sub">Explore, learn, and upvote AI solutions, document analyses, and interactive mindmaps shared by creators.</p>
-            
-            <!-- Quick Stat Counters -->
-            <div class="feed-hero-stats">
-              <span class="feed-hero-stat-chip" id="chipSolutionsCount">📗 <span>0 Solutions</span></span>
-              <span class="feed-hero-stat-chip" id="chipMindmapCount">🧠 <span>Interactive Mindmaps</span></span>
-              <span class="feed-hero-stat-chip" id="chipMatchingCount">🔍 <span>0 Matching</span></span>
+          <!-- ── Feed Header ─────────────────────────────────────────── -->
+          <div class="feed-page-header">
+            <div class="feed-page-header-left">
+              <div class="feed-page-title-wrap">
+                <span class="feed-page-icon">🌐</span>
+                <div>
+                  <h1 class="feed-page-title">Community Feed</h1>
+                  <p class="feed-page-subtitle">AI solutions, mindmaps &amp; analyses shared by the community</p>
+                </div>
+              </div>
+              <!-- Quick Stat Chips -->
+              <div class="feed-hero-stats">
+                <span class="feed-hero-stat-chip" id="chipSolutionsCount">
+                  <span class="feed-stat-icon">📗</span>
+                  <span id="feedStatSolutions">0 Solutions</span>
+                </span>
+                <span class="feed-hero-stat-chip" id="chipMindmapCount">
+                  <span class="feed-stat-icon">🧠</span>
+                  <span id="feedStatMindmaps">0 Mindmaps</span>
+                </span>
+                <span class="feed-hero-stat-chip" id="chipMatchingCount">
+                  <span class="feed-stat-icon">🔍</span>
+                  <span id="feedStatMatching">0 Matching</span>
+                </span>
+              </div>
             </div>
+            <button class="btn-neon btn-feed-share-hero" id="btnOpenShareModal">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+              Share Solution
+            </button>
           </div>
 
-          <!-- Filter Panel (Categories + Trending Topics) -->
-          <div class="feed-filter-panel glass-panel">
+          <!-- ── Filter Bar ───────────────────────────────────────────── -->
+          <div class="feed-filter-bar glass-panel">
+            <!-- Category Tabs -->
             <div class="feed-category-bar">
-              <button class="feed-cat-chip feed-cat-chip--active" data-cat="all" id="feedCatAll">✨ All Posts</button>
-              <button class="feed-cat-chip" data-cat="top" id="feedCatTop">🔥 Top Rated</button>
-              <button class="feed-cat-chip" data-cat="mindmap" id="feedCatMindmap">🧠 Mindmaps</button>
-              <button class="feed-cat-chip" data-cat="image" id="feedCatImage">🖼️ Image OCR</button>
-              <button class="feed-cat-chip" data-cat="document" id="feedCatDoc">📄 Document Analysis</button>
-              <button class="feed-cat-chip" data-cat="saved" id="feedCatSaved">🔖 Saved Posts</button>
+              <button class="feed-cat-chip feed-cat-chip--active" data-cat="all" id="feedCatAll">
+                <span>✨</span> All Posts
+              </button>
+              <button class="feed-cat-chip" data-cat="top" id="feedCatTop">
+                <span>🔥</span> Top Rated
+              </button>
+              <button class="feed-cat-chip" data-cat="mindmap" id="feedCatMindmap">
+                <span>🧠</span> Mindmaps
+              </button>
+              <button class="feed-cat-chip" data-cat="image" id="feedCatImage">
+                <span>🖼️</span> Image OCR
+              </button>
+              <button class="feed-cat-chip" data-cat="document" id="feedCatDoc">
+                <span>📄</span> Documents
+              </button>
+              <button class="feed-cat-chip" data-cat="saved" id="feedCatSaved">
+                <span>🔖</span> Saved
+              </button>
             </div>
 
+            <!-- Divider -->
+            <div class="feed-filter-divider"></div>
+
+            <!-- Search + Sort + View Toggle -->
+            <div class="feed-toolbar">
+              <div class="feed-search-wrap">
+                <svg class="feed-search-svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="search" class="feed-search-input" id="feedSearchInput" placeholder="Search posts, topics, @authors..." aria-label="Search feed" />
+              </div>
+              <select class="feed-sort-select" id="feedSortSelect" aria-label="Sort feed">
+                <option value="newest" selected>🕐 Newest</option>
+                <option value="top">⭐ Top Rated</option>
+              </select>
+              <!-- View Toggle -->
+              <div class="feed-view-toggle" role="group" aria-label="View mode">
+                <button class="feed-view-btn feed-view-btn--active" id="btnFeedViewGrid" title="Grid View" aria-pressed="true">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><rect x="0" y="0" width="6.5" height="6.5" rx="1.5"/><rect x="9.5" y="0" width="6.5" height="6.5" rx="1.5"/><rect x="0" y="9.5" width="6.5" height="6.5" rx="1.5"/><rect x="9.5" y="9.5" width="6.5" height="6.5" rx="1.5"/></svg>
+                </button>
+                <button class="feed-view-btn" id="btnFeedViewList" title="List View" aria-pressed="false">
+                  <svg width="13" height="13" viewBox="0 0 16 16" fill="currentColor"><rect x="0" y="1.5" width="16" height="2" rx="1"/><rect x="0" y="7" width="16" height="2" rx="1"/><rect x="0" y="12.5" width="16" height="2" rx="1"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <!-- Trending Tags -->
             <div class="feed-tags-bar">
-              <span class="feed-tags-label">🔥 Trending Topics:</span>
+              <span class="feed-tags-label">Trending:</span>
               <button class="feed-tag-pill" data-tag="DSEStock">#DSEStock</button>
               <button class="feed-tag-pill" data-tag="AIMindmap">#AIMindmap</button>
               <button class="feed-tag-pill" data-tag="PDFExtractor">#PDFExtractor</button>
@@ -475,22 +526,7 @@
             </div>
           </div>
 
-          <!-- Controls Bar (Search, Sort, Share Action) -->
-          <div class="feed-controls-bar glass-panel">
-            <div class="feed-search-wrap">
-              <span class="feed-search-icon">🔍</span>
-              <input type="search" class="feed-search-input" id="feedSearchInput" placeholder="Search problems, topics, or @authors..." aria-label="Search feed" />
-            </div>
-            <div class="feed-actions-wrap">
-              <select class="feed-sort-select" id="feedSortSelect" aria-label="Sort feed">
-                <option value="newest" selected>Newest First</option>
-                <option value="top">Highest Rated</option>
-              </select>
-              <button class="btn-neon btn-sm btn-feed-share" id="btnOpenShareModal">🌐 Share Solution</button>
-            </div>
-          </div>
-
-          <!-- Feed Cards Grid -->
+          <!-- ── Feed Cards Grid ──────────────────────────────────────── -->
           <div class="feed-grid" id="feedGridContainer">
             <!-- Rendered dynamically by app.js -->
           </div>
@@ -895,8 +931,20 @@
         <div class="feed-attachment-preview" id="detailAttachmentWrap" hidden></div>
         
         <div class="feed-modal-section">
-          <span class="section-label">🤖 AI SOLUTION & CONVERSATION</span>
-          <div class="feed-modal-solution markdown-body" id="detailSolution"></div>
+          <div class="feed-solution-top-bar">
+            <span class="section-label">🤖 NEXUS AI SOLUTION &amp; CONVERSATION</span>
+            <div class="feed-solution-actions">
+              <button class="btn-ghost btn-sm" id="btnDetailCopy" title="Copy Solution Text">📋 Copy</button>
+              <button class="btn-ghost btn-sm" id="btnDetailSpeak" title="Read Aloud">🔊 Speak</button>
+            </div>
+          </div>
+
+          <div class="message message--assistant feed-modal-chat-message">
+            <div class="msg-avatar msg-avatar--nexus" title="NEXUS AI">⬡</div>
+            <div class="msg-content" style="flex:1; width:100%;">
+              <div class="feed-modal-solution msg-bubble message--assistant markdown-body" id="detailSolution"></div>
+            </div>
+          </div>
         </div>
       </div>
 
@@ -1047,6 +1095,6 @@
   </div>
 
   <!-- Scripts -->
-  <script src="app.js?v=16" defer></script>
+  <script type="module" src="app.js"></script>
 </body>
 </html>
