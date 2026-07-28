@@ -6,7 +6,7 @@
 'use strict';
 
 import { dom, state, API, MAX_HISTORY, $, $$ } from '../core/state.js';
-import { showToast, escapeHtml, renderMarkdown, formatTime, setAvatarState } from '../core/utils.js';
+import { showToast, escapeHtml, renderMarkdown, formatTime, setAvatarState, truncateFileName } from '../core/utils.js';
 import { speakText } from '../modules/voice.js';
 import { openShareModal } from './feed.js';
 
