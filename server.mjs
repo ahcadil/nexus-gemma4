@@ -350,7 +350,7 @@ async function handleAgentStream(req, res) {
         if (aiProvider === "ollama") {
           const ollamaEndpoint = (db.kvGet("ollama_endpoint") || "http://localhost:11434").replace(/\/+$/, "");
           analysisUrl = ollamaEndpoint.endsWith("/v1") ? `${ollamaEndpoint}/chat/completions` : `${ollamaEndpoint}/v1/chat/completions`;
-          analysisKey = db.kvGet("ollama_api_key") || "ollama";
+          analysisKey = getApiKey("ollama_api_key") || "ollama";
           analysisModel = db.kvGet("ollama_model") || "gemma4:31b-cloud";
         } else if (aiProvider === "custom") {
           const customEndpoint = (db.kvGet("custom_api_base_url") || "").replace(/\/+$/, "");
@@ -950,14 +950,14 @@ app.post("/api/mindmap/generate", async (req, res) => {
 
     const provider = db.kvGet("ai_provider") || "ollama";
     let url = "http://localhost:11434/v1/chat/completions";
-    let key = db.kvGet("ollama_api_key") || "ollama";
+    let key = getApiKey("ollama_api_key") || "ollama";
     let model = db.kvGet("ollama_model") || "gemma4:31b-cloud";
 
     if (provider === "ollama") {
       let endpoint = db.kvGet("ollama_endpoint") || "http://localhost:11434";
       endpoint = endpoint.replace(/\/+$/, "");
       url = endpoint.endsWith("/v1") ? `${endpoint}/chat/completions` : `${endpoint}/v1/chat/completions`;
-      key = db.kvGet("ollama_api_key") || "ollama";
+      key = getApiKey("ollama_api_key") || "ollama";
       model = db.kvGet("ollama_model") || "gemma4:31b-cloud";
     } else if (provider === "custom") {
       let endpoint = db.kvGet("custom_api_base_url") || "";
@@ -1503,7 +1503,7 @@ app.get("/api/settings", (req, res) => {
     ai_provider: db.kvGet("ai_provider") || "ollama",
     ollama_endpoint: db.kvGet("ollama_endpoint") || "http://localhost:11434",
     ollama_model: db.kvGet("ollama_model") || "gemma4:31b-cloud",
-    ollama_api_key: db.kvGet("ollama_api_key") || "",
+    ollama_api_key: getApiKey("ollama_api_key") || "",
     custom_api_base_url: db.kvGet("custom_api_base_url") || "",
     custom_api_key: db.kvGet("custom_api_key") || "",
     custom_api_model: db.kvGet("custom_api_model") || "",
