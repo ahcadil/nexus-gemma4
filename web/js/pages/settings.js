@@ -157,7 +157,7 @@ export async function loadSettings() {
       }
     }
     const oEnd = $('ollamaEndpointInput');
-    if (oEnd) oEnd.value = data.ollama_endpoint || 'http://localhost:11434';
+    if (oEnd) oEnd.value = data.ollama_endpoint || 'https://ollama.com';
     const oMod = $('ollamaModelInput');
     if (oMod) oMod.value = data.ollama_model || 'gemma4:31b-cloud';
     const oKey = $('ollamaApiKeyInput');

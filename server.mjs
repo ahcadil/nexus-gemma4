@@ -348,7 +348,7 @@ async function handleAgentStream(req, res) {
         let analysisModel = config.modelFast;
 
         if (aiProvider === "ollama") {
-          const ollamaEndpoint = (db.kvGet("ollama_endpoint") || "http://localhost:11434").replace(/\/+$/, "");
+          const ollamaEndpoint = (db.kvGet("ollama_endpoint") || config.ollamaEndpoint).replace(/\/+$/, "");
           analysisUrl = ollamaEndpoint.endsWith("/v1") ? `${ollamaEndpoint}/chat/completions` : `${ollamaEndpoint}/v1/chat/completions`;
           analysisKey = getApiKey("ollama_api_key") || "ollama";
           analysisModel = db.kvGet("ollama_model") || "gemma4:31b-cloud";
@@ -949,12 +949,12 @@ app.post("/api/mindmap/generate", async (req, res) => {
     }
 
     const provider = db.kvGet("ai_provider") || "ollama";
-    let url = "http://localhost:11434/v1/chat/completions";
+    let url = `${config.ollamaEndpoint}/v1/chat/completions`;
     let key = getApiKey("ollama_api_key") || "ollama";
     let model = db.kvGet("ollama_model") || "gemma4:31b-cloud";
 
     if (provider === "ollama") {
-      let endpoint = db.kvGet("ollama_endpoint") || "http://localhost:11434";
+      let endpoint = db.kvGet("ollama_endpoint") || config.ollamaEndpoint;
       endpoint = endpoint.replace(/\/+$/, "");
       url = endpoint.endsWith("/v1") ? `${endpoint}/chat/completions` : `${endpoint}/v1/chat/completions`;
       key = getApiKey("ollama_api_key") || "ollama";
@@ -1501,7 +1501,7 @@ app.get("/api/settings", (req, res) => {
     azure_speech_key: db.kvGet("azure_speech_key") || "",
     groq_api_key: db.kvGet("groq_api_key") || "",
     ai_provider: db.kvGet("ai_provider") || "ollama",
-    ollama_endpoint: db.kvGet("ollama_endpoint") || "http://localhost:11434",
+    ollama_endpoint: db.kvGet("ollama_endpoint") || config.ollamaEndpoint,
     ollama_model: db.kvGet("ollama_model") || "gemma4:31b-cloud",
     ollama_api_key: getApiKey("ollama_api_key") || "",
     custom_api_base_url: db.kvGet("custom_api_base_url") || "",
