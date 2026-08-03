@@ -5,6 +5,7 @@
 NEXUS is a desktop AI companion that reads your files, manages your documents, and plays your music — powered locally by Ollama Gemma4.
 
 ---
+## Link : https://nexus-gemma4.onrender.com/
 
 ## ✨ Features
 
